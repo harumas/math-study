@@ -1,0 +1,37 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 -m http.server 8000)",
+      "Bash(kill %1)",
+      "mcp__Claude_Preview__preview_start",
+      "Bash(xargs kill:*)",
+      "Bash(npx --version)",
+      "Bash(python3 -c ':*)",
+      "Bash(curl -s http://localhost:8000/)",
+      "Bash(curl -s http://localhost:8080/)",
+      "Bash(curl -s http://localhost:8080/js/days/unit1-prerequisites.js)",
+      "Bash(wc -l /Users/harumaro/Desktop/my-work/math-study/js/days/*.js)",
+      "Bash(wc -l /Users/harumaro/Desktop/my-work/math-study/js/*.js)",
+      "Bash(python3 -c \" import sys, json for line in sys.stdin: line = line.strip\\(\\) if not line: continue try: obj = json.loads\\(line\\) if obj.get\\('role'\\) == 'assistant': content = obj.get\\('content', ''\\) if isinstance\\(content, list\\): for c in content: if isinstance\\(c, dict\\) and c.get\\('type'\\) == 'text': print\\('ASSISTANT TEXT:', c['text'][:500]\\) elif isinstance\\(content, str\\): print\\('ASSISTANT TEXT:', content[:500]\\) except: pass \")",
+      "Read(//usr/local/**)",
+      "Read(//opt/homebrew/**)",
+      "Read(//Users/harumaro/.nvm/versions/**)",
+      "Read(//Users/harumaro/.volta/bin/**)",
+      "Read(//Users/harumaro/.local/share/fnm/**)",
+      "Bash(rm -rf /tmp/math-study)",
+      "Bash(cp -R /Users/harumaro/Desktop/my-work/math-study /tmp/math-study)",
+      "Bash(ls /opt/homebrew/bin/pdf*)",
+      "Bash(ls /usr/local/bin/pdf*)",
+      "Bash(pdftoppm -v)",
+      "Bash(brew list:*)",
+      "Bash(/opt/homebrew/bin/pdftotext /Users/harumaro/Downloads/linearalgebrasegadevtech-210614025629.pdf -)",
+      "Bash(export PATH=\"/opt/homebrew/bin:$PATH\")",
+      "Bash(pdftotext /Users/harumaro/Downloads/linearalgebrasegadevtech-210614025629.pdf /tmp/sega-linear-algebra.txt)",
+      "Read(//tmp/**)",
+      "Bash(sed -n '2125,3232p' /tmp/sega-linear-algebra.txt)",
+      "Bash(sed -n '3233,5425p' /tmp/sega-linear-algebra.txt)",
+      "Bash(bash /tmp/outline_extractor.sh)",
+      "Bash(bash /tmp/lecture4_outline.sh)"
+    ]
+  }
+}

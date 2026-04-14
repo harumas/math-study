@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>線形代数 35日間学習</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="app-header">
+    <button id="sidebar-toggle" aria-label="メニュー">&#9776;</button>
+    <h1>線形代数 35日間学習</h1>
+    <div id="header-controls">
+      <span id="progress-summary"></span>
+      <button id="theme-toggle" aria-label="テーマ切替">&#9790;</button>
+    </div>
+  </header>
+
+  <div id="app-container">
+    <nav id="sidebar">
+      <div id="sidebar-header">
+        <h2>カリキュラム</h2>
+      </div>
+      <div id="day-list"></div>
+    </nav>
+
+    <main id="main-content">
+      <div id="welcome-screen">
+        <h2>線形代数 35日間学習プログラム</h2>
+        <p>セガ開発技術部「基礎線形代数講座」を元にしたインタラクティブ教材</p>
+        <div class="welcome-units">
+          <div class="welcome-unit">
+            <h3>Unit 1: 導入と初等関数</h3>
+            <p>Days 1-5 / 数の拡張・指数対数・三角関数・複素数</p>
+          </div>
+          <div class="welcome-unit">
+            <h3>Unit 2: ベクトル</h3>
+            <p>Days 6-11 / 内積・外積・基底・体積関数</p>
+          </div>
+          <div class="welcome-unit">
+            <h3>Unit 3: 行列</h3>
+            <p>Days 12-19 / 行列式・線形変換・逆行列・基底変換</p>
+          </div>
+          <div class="welcome-unit">
+            <h3>Unit 4: 固有値・対角化</h3>
+            <p>Days 20-25 / 固有値・対称行列・アフィン変換</p>
+          </div>
+          <div class="welcome-unit">
+            <h3>Unit 5: 3D回転</h3>
+            <p>Days 26-30 / オイラー角・ロドリゲス・クォータニオン</p>
+          </div>
+          <div class="welcome-unit">
+            <h3>Unit 6: ゲーム数学応用</h3>
+            <p>Days 31-35 / 重心座標・SVD・ベジェ・双対クォータニオン</p>
+          </div>
+        </div>
+        <button id="start-btn" class="btn-primary">学習を始める</button>
+      </div>
+
+      <div id="day-content" class="hidden">
+        <div id="day-header">
+          <span id="day-label"></span>
+          <h2 id="day-title"></h2>
+        </div>
+        <div id="lesson-area"></div>
+        <div id="day-nav">
+          <button id="prev-day" class="btn-nav">&larr; 前の日</button>
+          <button id="next-day" class="btn-nav">次の日 &rarr;</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
