@@ -10,60 +10,79 @@ const days = {
     sections: [
       {
         type: 'lesson',
-        title: '固有値・固有ベクトルとは',
+        title: '固有ベクトル ─ 「方向が変わらないベクトル」',
         content: `
-          <p>行列 $A$ に対して、次を満たす<strong>零でない</strong>ベクトル $\\vec{v}$ とスカラー $\\lambda$ が存在するとき：</p>
-          <div class="formula-block">$$A\\vec{v} = \\lambda\\vec{v}$$</div>
-          <p>$\\lambda$ を<strong>固有値</strong>（eigenvalue）、$\\vec{v}$ を $\\lambda$ に対する<strong>固有ベクトル</strong>（eigenvector）と呼びます。</p>
-          <div class="note">
-            <strong>幾何学的意味：</strong>固有ベクトルは、行列 $A$ による線形変換で<strong>方向が変わらない</strong>ベクトルです。
-            変換によってスカラー $\\lambda$ 倍に伸縮するだけで、方向は保たれます（$\\lambda < 0$ のときは反転）。
-          </div>
-          <p>例えば、拡大行列 $A = \\begin{pmatrix}2&0\\\\0&3\\end{pmatrix}$ を考えましょう。</p>
-          <ul>
-            <li>$\\vec{e}_1 = (1,0)^\\top$ に $A$ を作用させると $A\\vec{e}_1 = (2,0)^\\top = 2\\vec{e}_1$ → 固有値 $2$</li>
-            <li>$\\vec{e}_2 = (0,1)^\\top$ に $A$ を作用させると $A\\vec{e}_2 = (0,3)^\\top = 3\\vec{e}_2$ → 固有値 $3$</li>
-          </ul>
-          <p>対角行列の場合、固有値は対角成分そのもの、固有ベクトルは標準基底ベクトルになります。</p>
-        `
+<p>行列による変換を思い出してください。行列 $A$ をかけると、ほとんどのベクトルは方向が変わります。でも特別なベクトルがあって、それは「方向が変わらず、長さが変わるだけ」という変換を受けます。</p>
+
+<div class="note">
+<p><strong>固有ベクトルと固有値：</strong><br>
+行列 $A$ に対して、$A\\vec{v} = \\lambda\\vec{v}$ を満たす<strong>0でないベクトル</strong> $\\vec{v}$ を<strong>固有ベクトル</strong>（eigenvector）、$\\lambda$ を<strong>固有値</strong>（eigenvalue）といいます。</p>
+<p>「固有」とはドイツ語の「eigen（自分自身の）」から来ています。その行列に「固有な」方向・スケールという意味です。</p>
+</div>
+
+<p><strong>イメージ：</strong><br>
+押しつぶされたゴムシートを想像してください。変形後も「この方向は方向が変わらなかった」という特別な方向があります。それが固有ベクトルの方向です。</p>
+
+<p><strong>対角行列の例：</strong><br>
+$A = \\begin{pmatrix}2&0\\\\0&3\\end{pmatrix}$ に対して：</p>
+<ul>
+  <li>$A\\begin{pmatrix}1\\\\0\\end{pmatrix} = \\begin{pmatrix}2\\\\0\\end{pmatrix} = 2\\begin{pmatrix}1\\\\0\\end{pmatrix}$ → 固有値 $2$、固有ベクトル $\\begin{pmatrix}1\\\\0\\end{pmatrix}$</li>
+  <li>$A\\begin{pmatrix}0\\\\1\\end{pmatrix} = \\begin{pmatrix}0\\\\3\\end{pmatrix} = 3\\begin{pmatrix}0\\\\1\\end{pmatrix}$ → 固有値 $3$、固有ベクトル $\\begin{pmatrix}0\\\\1\\end{pmatrix}$</li>
+</ul>
+<p>対角行列の場合、固有値は対角成分そのもの、固有ベクトルは座標軸方向です。</p>
+`
       },
       {
         type: 'lesson',
-        title: '特性方程式の導出',
+        title: '固有値の求め方 ─ 特性方程式',
         content: `
-          <p>$A\\vec{v} = \\lambda\\vec{v}$ を変形します：</p>
-          <div class="formula-block">
-            $$A\\vec{v} - \\lambda\\vec{v} = \\vec{0} \\quad \\Rightarrow \\quad (A - \\lambda I)\\vec{v} = \\vec{0}$$
-          </div>
-          <p>$\\vec{v} \\neq \\vec{0}$ の解が存在するためには、行列 $(A - \\lambda I)$ が<strong>特異</strong>（非正則）でなければなりません。つまり：</p>
-          <div class="formula-block">$$\\det(A - \\lambda I) = 0 \\qquad \\text{（特性方程式 / 固有方程式）}$$</div>
-          <div class="important">
-            <strong>2×2の場合：</strong>$A = \\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}$ のとき
-            $$\\det\\begin{pmatrix}a-\\lambda&b\\\\c&d-\\lambda\\end{pmatrix} = \\lambda^2 - (a+d)\\lambda + (ad-bc) = 0$$
-            すなわち $\\lambda^2 - \\mathrm{tr}(A)\\,\\lambda + \\det(A) = 0$
-          </div>
-          <p>ここで $\\mathrm{tr}(A) = a + d$ は<strong>トレース</strong>（対角成分の和）です。この二次方程式を解けば固有値が求まります。</p>
-        `
+<p>$A\\vec{v} = \\lambda\\vec{v}$ から固有値 $\\lambda$ を求めるにはどうするか？式を変形します：</p>
+
+$$A\\vec{v} - \\lambda\\vec{v} = \\vec{0} \\ \\Rightarrow \\ (A - \\lambda E)\\vec{v} = \\vec{0}$$
+
+<p>ここで $E$ は単位行列です。</p>
+
+<p>$\\vec{v} \\neq \\vec{0}$ となる解が存在するためには、行列 $(A - \\lambda E)$ が「逆行列を持たない（行列式 $= 0$）」必要があります（Day 17 を思い出しましょう）。</p>
+
+<div class="important">
+<p><strong>特性方程式（固有方程式）：</strong></p>
+$$\\det(A - \\lambda E) = 0$$
+<p>これを解くと固有値 $\\lambda$ が求まります！</p>
+</div>
+
+<p><strong>$2 \\times 2$ の場合：</strong></p>
+$$A = \\begin{pmatrix}a&b\\\\c&d\\end{pmatrix} \\Rightarrow \\det\\begin{pmatrix}a-\\lambda&b\\\\c&d-\\lambda\\end{pmatrix} = \\lambda^2 - (a+d)\\lambda + (ad-bc) = 0$$
+
+<p>$a + d$ を<strong>トレース</strong>（trace）$\\text{tr}(A)$ と呼びます（対角成分の和）。</p>
+<p>つまり：$\\lambda^2 - \\text{tr}(A)\\lambda + \\det(A) = 0$</p>
+
+<p>これは中学で習った二次方程式です。解の公式や因数分解で解けます！</p>
+`
       },
       {
         type: 'lesson',
-        title: '具体例：固有値の計算',
+        title: '具体的に計算してみよう',
         content: `
-          <p><strong>例題：</strong>$A = \\begin{pmatrix}4&2\\\\1&3\\end{pmatrix}$ の固有値を求めよ。</p>
-          <p><strong>解：</strong></p>
-          <div class="formula-block">
-            $$\\det(A - \\lambda I) = \\det\\begin{pmatrix}4-\\lambda&2\\\\1&3-\\lambda\\end{pmatrix} = (4-\\lambda)(3-\\lambda) - 2 = 0$$
-          </div>
-          <p>展開すると：</p>
-          <div class="formula-block">
-            $$\\lambda^2 - 7\\lambda + 10 = 0 \\quad \\Rightarrow \\quad (\\lambda - 2)(\\lambda - 5) = 0$$
-          </div>
-          <p>よって $\\lambda_1 = 5,\\; \\lambda_2 = 2$ です。</p>
-          <div class="note">
-            <strong>検算：</strong>$\\mathrm{tr}(A) = 4 + 3 = 7 = \\lambda_1 + \\lambda_2$、$\\det(A) = 12 - 2 = 10 = \\lambda_1 \\cdot \\lambda_2$ ✓
-          </div>
-          <p>この「固有値の和＝トレース、積＝行列式」という性質は、$n \\times n$ 行列でも成り立ちます。これは計算ミスを防ぐための重要な検算法です。</p>
-        `
+<p><strong>例題：</strong>$A = \\begin{pmatrix}4&2\\\\1&3\\end{pmatrix}$ の固有値を求めよ。</p>
+
+<p><strong>Step 1：</strong>特性方程式を立てる</p>
+$$\\det(A - \\lambda E) = \\det\\begin{pmatrix}4-\\lambda&2\\\\1&3-\\lambda\\end{pmatrix} = (4-\\lambda)(3-\\lambda) - 2 \\cdot 1 = 0$$
+
+<p><strong>Step 2：</strong>展開する</p>
+$$12 - 4\\lambda - 3\\lambda + \\lambda^2 - 2 = \\lambda^2 - 7\\lambda + 10 = 0$$
+
+<p><strong>Step 3：</strong>因数分解して解く</p>
+$$(\\lambda - 2)(\\lambda - 5) = 0 \\ \\Rightarrow \\ \\lambda = 2 \\text{ または } \\lambda = 5$$
+
+<div class="note">
+<p><strong>検算の方法：</strong></p>
+<ul>
+  <li>固有値の和 $= $ トレース：$2 + 5 = 7 = 4 + 3$ ✓</li>
+  <li>固有値の積 $= $ 行列式：$2 \\times 5 = 10 = 4 \\times 3 - 2 \\times 1 = 10$ ✓</li>
+</ul>
+<p>この検算法で計算ミスを防げます。</p>
+</div>
+`
       },
       {
         type: 'visualization',
@@ -79,29 +98,29 @@ const days = {
             question: '$A = \\begin{pmatrix}5&0\\\\0&-3\\end{pmatrix}$ の固有値のうち大きい方を答えよ',
             answer: 5,
             tolerance: 0.01,
-            hint: '対角行列の固有値は対角成分そのものです。',
-            explanation: '対角行列の固有値は対角成分なので $\\lambda = 5, -3$。大きい方は $5$。'
+            hint: '対角行列の固有値は対角成分そのものです',
+            explanation: '対角行列の固有値は対角成分です。$\\lambda = 5, -3$ で、大きい方は $5$。'
           },
           {
             type: 'numeric',
             question: '$A = \\begin{pmatrix}1&2\\\\2&1\\end{pmatrix}$ の固有値のうち大きい方を答えよ',
             answer: 3,
             tolerance: 0.01,
-            hint: '$\\lambda^2 - \\mathrm{tr}(A)\\lambda + \\det(A) = \\lambda^2 - 2\\lambda - 3 = 0$',
-            explanation: '$\\lambda^2 - 2\\lambda - 3 = (\\lambda - 3)(\\lambda + 1) = 0$ より $\\lambda = 3, -1$'
+            hint: '$\\text{tr}(A) = 2$, $\\det(A) = 1-4 = -3$ を使って二次方程式を解こう',
+            explanation: '$\\lambda^2 - 2\\lambda - 3 = (\\lambda - 3)(\\lambda + 1) = 0$ より $\\lambda = 3, -1$。大きい方は $3$。'
           },
           {
             type: 'mc',
             question: '固有ベクトルの幾何学的な意味は？',
             options: ['変換で長さが保たれるベクトル', '変換で方向が変わらないベクトル', '変換で原点に写されるベクトル', '変換で直交性が保たれるベクトル'],
             answer: 1,
-            explanation: '固有ベクトルは変換 $A$ によって方向が変わらず、$\\lambda$ 倍に伸縮するだけです。'
+            explanation: '固有ベクトルは変換 $A$ によって方向が変わらず、固有値 $\\lambda$ 倍に伸縮するだけです。'
           },
           {
             type: 'tf',
-            question: '零ベクトルは固有ベクトルである',
+            question: '零ベクトル $\\vec{0}$ は固有ベクトルである',
             answer: 1,
-            explanation: '固有ベクトルは定義上「零でないベクトル」です。$A\\vec{0} = \\lambda\\vec{0}$ は任意の $\\lambda$ で成立しますが、意味を持ちません。'
+            explanation: '固有ベクトルは定義上「0でないベクトル」です。$A\\vec{0} = \\lambda\\vec{0}$ はどんな $\\lambda$ でも成立しますが、意味がないので除外します。'
           }
         ]
       },
@@ -109,10 +128,10 @@ const days = {
         type: 'summary',
         points: [
           '固有値方程式：$A\\vec{v} = \\lambda\\vec{v}$（$\\vec{v} \\neq \\vec{0}$）',
-          '固有ベクトル ＝ 変換で方向が変わらないベクトル（$\\lambda$ 倍に伸縮するだけ）',
-          '特性方程式：$\\det(A - \\lambda I) = 0$ を解いて固有値を求める',
-          '2×2の場合：$\\lambda^2 - \\mathrm{tr}(A)\\lambda + \\det(A) = 0$',
-          '検算：固有値の和 ＝ トレース、固有値の積 ＝ 行列式'
+          '固有ベクトル = 変換で方向が変わらないベクトル（$\\lambda$ 倍に伸縮するだけ）',
+          '特性方程式：$\\det(A - \\lambda E) = 0$ を解いて固有値を求める',
+          '2×2 の場合：$\\lambda^2 - \\text{tr}(A)\\lambda + \\det(A) = 0$（二次方程式！）',
+          '検算：固有値の和 = トレース、固有値の積 = 行列式'
         ]
       }
     ]
@@ -127,78 +146,73 @@ const days = {
         type: 'lesson',
         title: '固有ベクトルの求め方',
         content: `
-          <p>固有値 $\\lambda$ が分かったら、$(A - \\lambda I)\\vec{v} = \\vec{0}$ を解いて固有ベクトルを求めます。</p>
-          <p><strong>例：</strong>$A = \\begin{pmatrix}4&2\\\\1&3\\end{pmatrix}$ で $\\lambda_1 = 5$ のとき：</p>
-          <div class="formula-block">
-            $$(A - 5I)\\vec{v} = \\begin{pmatrix}-1&2\\\\1&-2\\end{pmatrix}\\begin{pmatrix}v_1\\\\v_2\\end{pmatrix} = \\vec{0}$$
-          </div>
-          <p>第1行から $-v_1 + 2v_2 = 0$、つまり $v_1 = 2v_2$。$v_2 = t$（自由変数）とおけば：</p>
-          <div class="formula-block">
-            $$\\vec{v} = t\\begin{pmatrix}2\\\\1\\end{pmatrix} \\qquad (t \\neq 0)$$
-          </div>
-          <p>$\\lambda_2 = 2$ のとき：</p>
-          <div class="formula-block">
-            $$(A - 2I)\\vec{v} = \\begin{pmatrix}2&2\\\\1&1\\end{pmatrix}\\begin{pmatrix}v_1\\\\v_2\\end{pmatrix} = \\vec{0} \\quad \\Rightarrow \\quad \\vec{v} = s\\begin{pmatrix}-1\\\\1\\end{pmatrix}$$
-          </div>
-        `
+<p>固有値 $\\lambda$ が分かったら、次は対応する固有ベクトルを求めます。$(A - \\lambda E)\\vec{v} = \\vec{0}$ を掃き出し法で解くだけです。</p>
+
+<p><strong>例：</strong>$A = \\begin{pmatrix}4&2\\\\1&3\\end{pmatrix}$</p>
+
+<p><strong>$\\lambda_1 = 5$ のとき：</strong></p>
+$$(A - 5E)\\vec{v} = \\begin{pmatrix}4-5&2\\\\1&3-5\\end{pmatrix}\\vec{v} = \\begin{pmatrix}-1&2\\\\1&-2\\end{pmatrix}\\begin{pmatrix}v_1\\\\v_2\\end{pmatrix} = \\vec{0}$$
+
+<p>第1行から：$-v_1 + 2v_2 = 0$、つまり $v_1 = 2v_2$</p>
+<p>$v_2 = t$（自由変数、0でない好きな値）と置くと：</p>
+$$\\vec{v} = t\\begin{pmatrix}2\\\\1\\end{pmatrix} \\quad (t \\neq 0)$$
+
+<p>固有ベクトルは「方向」が大事なので、$t = 1$ にして $\\vec{v}_1 = \\begin{pmatrix}2\\\\1\\end{pmatrix}$ と書きます。</p>
+
+<p><strong>$\\lambda_2 = 2$ のとき：</strong></p>
+$$(A - 2E) = \\begin{pmatrix}2&2\\\\1&1\\end{pmatrix} \\Rightarrow v_1 + v_2 = 0 \\Rightarrow \\vec{v}_2 = \\begin{pmatrix}-1\\\\1\\end{pmatrix}$$
+
+<div class="note">
+<p>固有ベクトルは「方向」で決まります。$\\begin{pmatrix}2\\\\1\\end{pmatrix}$ と $\\begin{pmatrix}4\\\\2\\end{pmatrix}$ は同じ固有ベクトルです（向きが同じ）。</p>
+</div>
+`
       },
       {
         type: 'lesson',
-        title: '固有空間',
+        title: '固有空間とは',
         content: `
-          <p>固有値 $\\lambda$ に対する固有ベクトルの集合に零ベクトルを加えたものを<strong>固有空間</strong>（eigenspace）$V_\\lambda$ と呼びます：</p>
-          <div class="formula-block">
-            $$V_\\lambda = \\ker(A - \\lambda I) = \\{\\vec{v} \\mid (A - \\lambda I)\\vec{v} = \\vec{0}\\}$$
-          </div>
-          <p>固有空間は部分空間です（線形結合で閉じている）。その次元を<strong>幾何学的重複度</strong>と呼びます。</p>
-          <div class="note">
-            <strong>代数的重複度 vs 幾何学的重複度：</strong><br>
-            ・<strong>代数的重複度</strong>：特性方程式における根の重複度<br>
-            ・<strong>幾何学的重複度</strong>：固有空間の次元 $= \\dim V_\\lambda$<br>
-            常に「幾何学的重複度 ≤ 代数的重複度」が成り立ちます。
-          </div>
-        `
+<p>固有値 $\\lambda$ に対する固有ベクトルをすべて集めた集合（と零ベクトルを加えたもの）を<strong>固有空間</strong>（eigenspace）といいます。</p>
+
+<p>固有空間は部分空間です ─ つまり「その中でベクトルを足したり定数倍しても、また同じ固有値の固有ベクトルになる」ということです。</p>
+
+<div class="important">
+<p><strong>重要な性質：異なる固有値の固有ベクトルは一次独立</strong><br>
+例えば $\\lambda_1 = 5$ の固有ベクトル $\\vec{v}_1 = \\begin{pmatrix}2\\\\1\\end{pmatrix}$ と $\\lambda_2 = 2$ の固有ベクトル $\\vec{v}_2 = \\begin{pmatrix}-1\\\\1\\end{pmatrix}$ は一次独立です（どちらかが相手の定数倍にはなれない）。<br>
+これが明日学ぶ「対角化」の鍵になります！</p>
+</div>
+
+<p><strong>固有値の全体的な性質：</strong></p>
+<ul>
+  <li>固有値の和 $= $ トレース</li>
+  <li>固有値の積 $= $ 行列式</li>
+  <li>$A$ が正則 $\\Leftrightarrow$ すべての固有値が $0$ でない</li>
+  <li>$A^k$ の固有値は $\\lambda^k$（元の固有値の $k$ 乗）</li>
+</ul>
+`
       },
       {
         type: 'lesson',
-        title: '複素固有値と回転',
+        title: '複素固有値 ─ 回転行列の秘密',
         content: `
-          <p>実数行列でも複素数の固有値を持つことがあります。最も重要な例は<strong>2D回転行列</strong>です：</p>
-          <div class="formula-block">
-            $$R(\\theta) = \\begin{pmatrix}\\cos\\theta&-\\sin\\theta\\\\\\sin\\theta&\\cos\\theta\\end{pmatrix}$$
-          </div>
-          <p>特性方程式は $\\lambda^2 - 2\\cos\\theta \\cdot \\lambda + 1 = 0$。判別式は $4\\cos^2\\theta - 4 = -4\\sin^2\\theta < 0$（$\\theta \\neq 0, \\pi$）。</p>
-          <div class="formula-block">
-            $$\\lambda = \\cos\\theta \\pm i\\sin\\theta = e^{\\pm i\\theta}$$
-          </div>
-          <div class="important">
-            <strong>回転と複素固有値の関係：</strong>実数行列が複素固有値 $a \\pm bi$ を持つとき、幾何学的には回転と拡大縮小の合成を表しています。
-            $|\\lambda| = \\sqrt{a^2 + b^2}$ が拡大率、$\\arg(\\lambda) = \\arctan(b/a)$ が回転角です。
-          </div>
-          <p>Day 4で学んだオイラーの公式 $e^{i\\theta} = \\cos\\theta + i\\sin\\theta$ がここで再登場します。回転行列の固有値は単位円上の複素数なのです。</p>
-        `
-      },
-      {
-        type: 'lesson',
-        title: '固有値の性質',
-        content: `
-          <p>$n \\times n$ 行列 $A$ の固有値 $\\lambda_1, \\lambda_2, \\ldots, \\lambda_n$（重複を含む）について、重要な性質があります：</p>
-          <div class="formula-block">
-            $$\\lambda_1 + \\lambda_2 + \\cdots + \\lambda_n = \\mathrm{tr}(A)$$
-            $$\\lambda_1 \\cdot \\lambda_2 \\cdots \\lambda_n = \\det(A)$$
-          </div>
-          <p>さらに重要な性質：</p>
-          <ul>
-            <li><strong>異なる固有値の固有ベクトルは一次独立</strong>です。これは対角化の基礎となります。</li>
-            <li>$A$ が正則 $\\Leftrightarrow$ すべての固有値が $0$ でない</li>
-            <li>$A^k$ の固有値は $\\lambda^k$、$A^{-1}$ の固有値は $1/\\lambda$</li>
-          </ul>
-        `
+<p>実数を成分とする行列でも、固有値が複素数になることがあります。その代表例が<strong>回転行列</strong>です。</p>
+
+<p>$R(\\theta) = \\begin{pmatrix}\\cos\\theta&-\\sin\\theta\\\\\\sin\\theta&\\cos\\theta\\end{pmatrix}$ の特性方程式：</p>
+$$\\lambda^2 - 2\\cos\\theta \\cdot \\lambda + 1 = 0$$
+$$\\lambda = \\cos\\theta \\pm i\\sin\\theta = e^{\\pm i\\theta}$$
+
+<div class="note">
+<p><strong>なぜ実数の固有ベクトルがないか？</strong><br>
+回転変換は（$90°$ 以外の角度では）どんな実数ベクトルも方向を変えてしまいます。だから「方向が変わらない」実数ベクトルは存在しません。固有値が複素数になるのはその数学的表れです。</p>
+<p>逆に言えば：行列の固有値が複素数なら、その変換は「回転を含む」変換です！</p>
+</div>
+
+<p>Day 4 で学んだオイラーの公式 $e^{i\\theta} = \\cos\\theta + i\\sin\\theta$ がここで再登場します。回転行列の固有値は複素平面上の単位円上の点なのです。</p>
+`
       },
       {
         type: 'visualization',
         vizType: 'eigen-viz',
-        instructions: '行列成分を変えて、固有値が複素数になるケース（回転的な変換）を探してみましょう。固有ベクトル方向が見つからないとき、固有値は複素数です。',
+        instructions: '行列成分を変えて、固有値が複素数になるケース（回転的な変換）を探してみましょう。',
         config: { width: 600, height: 400, initialMatrix: [[0, -1], [1, 0]] }
       },
       {
@@ -207,29 +221,29 @@ const days = {
           {
             type: 'mc',
             question: '$A = \\begin{pmatrix}4&2\\\\1&3\\end{pmatrix}$ の $\\lambda = 5$ に対する固有ベクトルは？',
-            options: ['$(1, 1)^\\top$', '$(2, 1)^\\top$', '$(1, 2)^\\top$', '$(1, -1)^\\top$'],
+            options: ['$(1, 1)^T$', '$(2, 1)^T$', '$(1, 2)^T$', '$(1, -1)^T$'],
             answer: 1,
-            explanation: '$(A - 5I)\\vec{v} = 0$ を解くと $-v_1 + 2v_2 = 0$ → $v_1 = 2v_2$ → $(2, 1)^\\top$'
+            explanation: '$(A - 5E)\\vec{v} = 0$ を解くと $-v_1 + 2v_2 = 0$ → $v_1 = 2v_2$ → $(2, 1)^T$'
           },
           {
             type: 'tf',
             question: '2D回転行列（$0° < \\theta < 360°$, $\\theta \\neq 180°$）は実数の固有値を持つ',
             answer: 1,
-            explanation: '回転行列の固有値は $e^{\\pm i\\theta}$ で、$\\theta \\neq 0, 180°$ のとき複素数です。'
+            explanation: '回転行列の固有値は $e^{\\pm i\\theta}$ で、$\\theta \\neq 0°, 180°$ のとき複素数です。実数の固有値はありません。'
           },
           {
             type: 'mc',
             question: '異なる固有値に属する固有ベクトルの関係は？',
             options: ['常に直交する', '常に一次独立', '常に平行', '特に関係はない'],
             answer: 1,
-            explanation: '異なる固有値に属する固有ベクトルは常に一次独立です（直交とは限りません）。'
+            explanation: '異なる固有値に属する固有ベクトルは常に一次独立です（必ずしも直交とは限りません）。'
           },
           {
             type: 'numeric',
             question: '固有値が $3, -1, 2$ である $3 \\times 3$ 行列の行列式は？',
             answer: -6,
             tolerance: 0.01,
-            hint: '固有値の積 ＝ 行列式',
+            hint: '固有値の積 = 行列式',
             explanation: '$\\det(A) = 3 \\times (-1) \\times 2 = -6$'
           }
         ]
@@ -237,11 +251,11 @@ const days = {
       {
         type: 'summary',
         points: [
-          '$(A - \\lambda I)\\vec{v} = \\vec{0}$ を解いて固有ベクトルを求める',
-          '固有空間 $V_\\lambda = \\ker(A - \\lambda I)$ は部分空間',
-          '回転行列の固有値は複素数 $e^{\\pm i\\theta}$（オイラーの公式と接続）',
+          '$(A - \\lambda E)\\vec{v} = \\vec{0}$ を掃き出し法で解いて固有ベクトルを求める',
+          '固有空間：固有値 $\\lambda$ に対する固有ベクトル全体（部分空間）',
           '異なる固有値の固有ベクトルは一次独立',
-          '固有値の和 ＝ トレース、固有値の積 ＝ 行列式（$n \\times n$ でも成立）'
+          '回転行列の固有値は複素数 $e^{\\pm i\\theta}$（実数の固有ベクトルは存在しない）',
+          '固有値の和 = トレース、固有値の積 = 行列式（$n\\times n$ でも成立）'
         ]
       }
     ]
@@ -254,70 +268,77 @@ const days = {
     sections: [
       {
         type: 'lesson',
-        title: '対角化とは',
+        title: '対角化 ─ 複雑な行列をシンプルにする',
         content: `
-          <p>$n \\times n$ 行列 $A$ が $n$ 個の一次独立な固有ベクトル $\\vec{v}_1, \\ldots, \\vec{v}_n$ を持つとき、$A$ は<strong>対角化可能</strong>です。</p>
-          <p>固有ベクトルを列に並べた行列 $P = (\\vec{v}_1 \\mid \\vec{v}_2 \\mid \\cdots \\mid \\vec{v}_n)$ を作ると：</p>
-          <div class="formula-block">
-            $$A = PDP^{-1} \\qquad D = \\begin{pmatrix}\\lambda_1&&\\\\&\\ddots&\\\\&&\\lambda_n\\end{pmatrix}$$
-          </div>
-          <div class="note">
-            <strong>なぜ成り立つ？</strong>
-            $AP = A(\\vec{v}_1 \\mid \\cdots \\mid \\vec{v}_n) = (\\lambda_1\\vec{v}_1 \\mid \\cdots \\mid \\lambda_n\\vec{v}_n) = PD$。
-            $P$ が正則なので両辺に $P^{-1}$ を掛けて $A = PDP^{-1}$。
-          </div>
-        `
+<p>行列を「一番扱いやすい形」に書き換えることができたら便利ですよね。最も扱いやすい形は<strong>対角行列</strong>（対角以外が全部 $0$）です。</p>
+
+<p>対角行列 $D = \\begin{pmatrix}3&0\\\\0&-1\\end{pmatrix}$ は「$x$ 方向に3倍、$y$ 方向に $-1$ 倍」という単純な変換です。行列のべき乗も $D^n = \\begin{pmatrix}3^n&0\\\\0&(-1)^n\\end{pmatrix}$ と簡単です。</p>
+
+<div class="note">
+<p><strong>対角化とは：</strong><br>
+行列 $A$ を $A = PDP^{-1}$ の形に分解することです。ここで $D$ は対角行列、$P$ は固有ベクトルを並べた行列です。</p>
+</div>
+
+<p><strong>なぜ成り立つ？</strong><br>
+$A$ の固有ベクトル $\\vec{v}_1, \\vec{v}_2, \\ldots, \\vec{v}_n$ を列に並べた行列を $P = (\\vec{v}_1 | \\vec{v}_2 | \\cdots | \\vec{v}_n)$ とすると：</p>
+$$AP = A(\\vec{v}_1 | \\cdots | \\vec{v}_n) = (\\lambda_1\\vec{v}_1 | \\cdots | \\lambda_n\\vec{v}_n) = PD$$
+$$\\Rightarrow A = PDP^{-1}$$
+
+<p>$P$ が正則（固有ベクトルが一次独立）なときだけこれが成り立ちます。</p>
+`
       },
       {
         type: 'lesson',
-        title: '対角化の具体例',
+        title: '対角化の手順と具体例',
         content: `
-          <p><strong>例：</strong>$A = \\begin{pmatrix}4&2\\\\1&3\\end{pmatrix}$ を対角化せよ。</p>
-          <p>Day 20-21の結果より、$\\lambda_1 = 5$: $\\vec{v}_1 = (2, 1)^\\top$、$\\lambda_2 = 2$: $\\vec{v}_2 = (-1, 1)^\\top$。</p>
-          <div class="formula-block">
-            $$P = \\begin{pmatrix}2&-1\\\\1&1\\end{pmatrix}, \\quad D = \\begin{pmatrix}5&0\\\\0&2\\end{pmatrix}$$
-          </div>
-          <p>$P^{-1}$ を求めると（$\\det P = 2 + 1 = 3$）：</p>
-          <div class="formula-block">
-            $$P^{-1} = \\frac{1}{3}\\begin{pmatrix}1&1\\\\-1&2\\end{pmatrix}$$
-          </div>
-          <p>検算：$PDP^{-1} = \\begin{pmatrix}2&-1\\\\1&1\\end{pmatrix}\\begin{pmatrix}5&0\\\\0&2\\end{pmatrix}\\frac{1}{3}\\begin{pmatrix}1&1\\\\-1&2\\end{pmatrix} = A$ ✓</p>
-        `
+<p><strong>例：</strong>$A = \\begin{pmatrix}4&2\\\\1&3\\end{pmatrix}$ を対角化せよ。</p>
+
+<p><strong>Step 1：</strong>固有値を求める（Day 20 でやりました）<br>
+$\\lambda_1 = 5$, $\\lambda_2 = 2$</p>
+
+<p><strong>Step 2：</strong>固有ベクトルを求める（Day 21 でやりました）<br>
+$\\vec{v}_1 = \\begin{pmatrix}2\\\\1\\end{pmatrix}$, $\\vec{v}_2 = \\begin{pmatrix}-1\\\\1\\end{pmatrix}$</p>
+
+<p><strong>Step 3：</strong>$P$ と $D$ を構成する</p>
+$$P = \\begin{pmatrix}2&-1\\\\1&1\\end{pmatrix}, \\quad D = \\begin{pmatrix}5&0\\\\0&2\\end{pmatrix}$$
+
+<p>$P^{-1}$ を求めると（$\\det P = 2 + 1 = 3$）：</p>
+$$P^{-1} = \\frac{1}{3}\\begin{pmatrix}1&1\\\\-1&2\\end{pmatrix}$$
+
+<p>$PDP^{-1}$ を計算すると元の $A$ に戻ることが確認できます ✓</p>
+
+<div class="note">
+<p><strong>$P$ の列の順序に注意：</strong><br>
+固有ベクトル $\\vec{v}_1$ が $P$ の第1列なら、$D$ の $(1,1)$ 成分が $\\lambda_1$ でなければなりません。対応が一致していれば列の順序は任意です。</p>
+</div>
+`
       },
       {
         type: 'lesson',
-        title: '行列のべき乗と対角化の威力',
+        title: '対角化の威力 ─ べき乗が一瞬で計算できる',
         content: `
-          <p>対角化の最大の利点は、行列の<strong>べき乗</strong>が簡単に計算できることです：</p>
-          <div class="formula-block">
-            $$A^n = (PDP^{-1})^n = PD^nP^{-1} = P\\begin{pmatrix}\\lambda_1^n&&\\\\&\\ddots&\\\\&&\\lambda_k^n\\end{pmatrix}P^{-1}$$
-          </div>
-          <div class="important">
-            <strong>ゲーム開発での応用：</strong>離散時間シミュレーションでは、状態ベクトル $\\vec{x}_{n+1} = A\\vec{x}_n$ を繰り返し計算します。
-            $n$ ステップ後の状態は $\\vec{x}_n = A^n\\vec{x}_0$ ですが、対角化を使えば $A^n$ を効率的に計算できます。
-            特に $|\\lambda_i| > 1$ の固有値があると状態が発散し、$|\\lambda_i| < 1$ なら減衰します。これはシステムの安定性解析に直結します。
-          </div>
-          <p>さらに一般の行列関数 $f(A)$ も計算できます：</p>
-          <div class="formula-block">
-            $$e^A = Pe^DP^{-1} = P\\begin{pmatrix}e^{\\lambda_1}&&\\\\&\\ddots&\\\\&&e^{\\lambda_n}\\end{pmatrix}P^{-1}$$
-          </div>
-        `
-      },
-      {
-        type: 'lesson',
-        title: '対角化できない行列',
-        content: `
-          <p>すべての行列が対角化できるわけではありません。一次独立な固有ベクトルが $n$ 個揃わないとき、対角化は不可能です。</p>
-          <p><strong>例：</strong>$A = \\begin{pmatrix}2&1\\\\0&2\\end{pmatrix}$ は固有値 $\\lambda = 2$（重複度2）を持ちますが、固有空間の次元は1です。</p>
-          <div class="formula-block">
-            $$(A - 2I)\\vec{v} = \\begin{pmatrix}0&1\\\\0&0\\end{pmatrix}\\vec{v} = \\vec{0} \\quad \\Rightarrow \\quad v_2 = 0 \\quad \\Rightarrow \\quad V_2 = \\mathrm{span}\\{(1, 0)^\\top\\}$$
-          </div>
-          <p>固有ベクトルが1本しかないので対角化できません。このような場合は<strong>ジョルダン標準形</strong>を用います（発展的話題）。</p>
-          <div class="note">
-            <strong>対角化可能の十分条件：</strong>$n \\times n$ 行列が $n$ 個の<strong>異なる</strong>固有値を持てば、必ず対角化可能です。
-            異なる固有値の固有ベクトルは一次独立だからです。
-          </div>
-        `
+<p>対角化の最大のメリットは<strong>行列のべき乗</strong>が簡単になることです：</p>
+
+$$A^n = (PDP^{-1})^n = PD^nP^{-1}$$
+
+<p>なぜなら $(PDP^{-1})(PDP^{-1}) = PD(P^{-1}P)DP^{-1} = PD^2P^{-1}$ と中間の $P^{-1}P = E$ が消えるからです。</p>
+
+<p>そして対角行列のべき乗は簡単：</p>
+$$D^n = \\begin{pmatrix}\\lambda_1^n&0\\\\0&\\lambda_2^n\\end{pmatrix}$$
+
+<div class="important">
+<p><strong>ゲームでの応用：</strong><br>
+「毎フレーム状態が変化するシミュレーション」では $\\vec{x}_{t+1} = A\\vec{x}_t$ を繰り返します。$t$ フレーム後の状態は $A^t\\vec{x}_0$。</p>
+<p>対角化を使うと $A^t = PD^tP^{-1}$ = 各固有値の $t$ 乗だけの計算で済みます。</p>
+<p>固有値の絶対値が $1$ より大きい成分は発散し、$1$ より小さいと減衰します。これでシステムが安定かどうかわかります！</p>
+</div>
+
+<div class="note">
+<p><strong>対角化できない行列：</strong><br>
+独立な固有ベクトルが $n$ 個揃わない行列は対角化できません。例：$\\begin{pmatrix}2&1\\\\0&2\\end{pmatrix}$（固有値 $2$ が重複、固有ベクトルは1本だけ）。<br>
+$n$ 個の<strong>異なる</strong>固有値を持てば必ず対角化可能です。</p>
+</div>
+`
       },
       {
         type: 'visualization',
@@ -333,28 +354,28 @@ const days = {
             question: '$A = PDP^{-1}$ のとき、$A^{100}$ は？',
             options: ['$P^{100}D^{100}P^{-100}$', '$PD^{100}P^{-1}$', '$(PDP^{-1})^{100}$ のまま計算するしかない', '$P^{100}DP^{-100}$'],
             answer: 1,
-            explanation: '$A^n = (PDP^{-1})^n = PD^nP^{-1}$。$P$ と $P^{-1}$ は中間で打ち消し合います。'
+            explanation: '$A^n = PD^nP^{-1}$。中間の $P^{-1}P = E$ が打ち消し合うため、$P$ と $P^{-1}$ は一番外側だけ残ります。'
           },
           {
             type: 'tf',
             question: 'すべての正方行列は対角化可能である',
             answer: 1,
-            explanation: '対角化できない行列も存在します。例えば $\\begin{pmatrix}2&1\\\\0&2\\end{pmatrix}$ は固有ベクトルが不足しています。'
+            explanation: '対角化できない行列も存在します。例えば $\\begin{pmatrix}2&1\\\\0&2\\end{pmatrix}$ は固有ベクトルが1本しかないため対角化できません。'
           },
           {
             type: 'mc',
             question: '$n \\times n$ 行列が対角化可能であるための十分条件は？',
             options: ['行列式が0でない', '対称行列である', '$n$ 個の異なる固有値を持つ', 'トレースが正'],
             answer: 2,
-            explanation: '$n$ 個の異なる固有値があれば $n$ 個の一次独立な固有ベクトルが得られ、対角化可能です。'
+            explanation: '$n$ 個の異なる固有値があれば、$n$ 個の一次独立な固有ベクトルが得られ、必ず対角化可能です。'
           },
           {
             type: 'numeric',
-            question: '$A = PDP^{-1}$, $D = \\begin{pmatrix}2&0\\\\0&3\\end{pmatrix}$ のとき、$A^4$ の固有値のうち大きい方は？',
+            question: '$D = \\begin{pmatrix}2&0\\\\0&3\\end{pmatrix}$ のとき、$D^4$ の $(2,2)$ 成分は？',
             answer: 81,
             tolerance: 0.1,
-            hint: '$A^4$ の固有値は元の固有値の4乗',
-            explanation: '$A^4$ の固有値は $2^4 = 16$ と $3^4 = 81$。大きい方は $81$。'
+            hint: '対角行列のべき乗は対角成分をそれぞれべき乗するだけ',
+            explanation: '$D^4$ の $(2,2)$ 成分は $3^4 = 81$。'
           }
         ]
       },
@@ -362,10 +383,10 @@ const days = {
         type: 'summary',
         points: [
           '対角化：$A = PDP^{-1}$（$P$ は固有ベクトル行列、$D$ は固有値の対角行列）',
-          '行列のべき乗：$A^n = PD^nP^{-1}$ で効率的に計算',
+          '行列のべき乗：$A^n = PD^nP^{-1}$（中間の $P^{-1}P$ が消えるから簡単）',
           '$n$ 個の異なる固有値を持てば必ず対角化可能',
-          '対角化不能な行列も存在する（固有空間の次元不足）',
-          'ゲーム応用：離散シミュレーションの安定性解析に固有値が直結'
+          '対角化できない行列も存在する（固有ベクトルが不足する場合）',
+          'ゲーム応用：離散シミュレーションの長期的な振る舞いを固有値で予測'
         ]
       }
     ]
@@ -378,74 +399,74 @@ const days = {
     sections: [
       {
         type: 'lesson',
-        title: '対称行列の特別な性質',
+        title: '対称行列 ─ 最も「良い」行列',
         content: `
-          <p>$A^\\top = A$ を満たす行列を<strong>実対称行列</strong>と呼びます。対称行列は線形代数で最も「良い」行列クラスの一つです。</p>
-          <div class="important">
-            <strong>実対称行列の定理（スペクトル定理）：</strong>
-            <ol>
-              <li>すべての固有値は<strong>実数</strong>である</li>
-              <li>異なる固有値の固有ベクトルは<strong>直交</strong>する</li>
-              <li>必ず<strong>直交行列で対角化</strong>できる：$A = Q\\Lambda Q^\\top$</li>
-            </ol>
-          </div>
-          <p>ここで $Q$ は直交行列（$Q^\\top Q = I$）、$\\Lambda$ は固有値の対角行列です。$P^{-1}$ の代わりに $Q^\\top$ で済むのが大きな利点です。</p>
-        `
+<p>$A^T = A$（転置しても変わらない）を満たす行列を<strong>実対称行列</strong>といいます。ゲーム物理や機械学習で頻繁に登場する「最良の行列」です。</p>
+
+<p><strong>実対称行列の例：</strong></p>
+$$\\begin{pmatrix}3&1\\\\1&2\\end{pmatrix}, \\quad \\begin{pmatrix}5&0&-2\\\\0&3&1\\\\-2&1&4\\end{pmatrix}$$
+
+<p>対角成分を中心に「鏡のように対称」になっています。</p>
+
+<div class="important">
+<p><strong>スペクトル定理（実対称行列の最重要定理）：</strong></p>
+<ol>
+  <li>すべての固有値は<strong>実数</strong>になる（複素数にならない！）</li>
+  <li>異なる固有値の固有ベクトルは<strong>直交</strong>する（一般の行列では「一次独立」止まり）</li>
+  <li>必ず<strong>直交行列</strong>で対角化できる：$A = Q\\Lambda Q^T$</li>
+</ol>
+</div>
+
+<p>一般の対角化では $A = PDP^{-1}$ ですが、対称行列では $P^{-1} = P^T$ の直交行列が使えます。<br>
+逆行列の計算が転置だけで済むので、計算がとても楽になります！</p>
+`
       },
       {
         type: 'lesson',
-        title: 'なぜ固有値が実数になるか',
+        title: '直交対角化の手順',
         content: `
-          <p>対称行列の固有値が必ず実数であることの証明を見ましょう。</p>
-          <p>$A\\vec{v} = \\lambda\\vec{v}$ の両辺の左から $\\bar{\\vec{v}}^\\top$（共役転置）を掛けると：</p>
-          <div class="formula-block">
-            $$\\bar{\\vec{v}}^\\top A\\vec{v} = \\lambda\\bar{\\vec{v}}^\\top\\vec{v} = \\lambda\\|\\vec{v}\\|^2$$
-          </div>
-          <p>左辺の共役転置をとると（$A$ が実対称なので $A^\\top = A$）：</p>
-          <div class="formula-block">
-            $$\\overline{\\bar{\\vec{v}}^\\top A\\vec{v}} = \\vec{v}^\\top A^\\top \\bar{\\vec{v}} = \\vec{v}^\\top A\\bar{\\vec{v}} = \\bar{\\lambda}\\|\\vec{v}\\|^2$$
-          </div>
-          <p>$\\|\\vec{v}\\|^2 > 0$ なので $\\lambda = \\bar{\\lambda}$、つまり $\\lambda$ は実数です。$\\square$</p>
-          <div class="note">
-            <strong>直交性の証明：</strong>$A\\vec{v}_1 = \\lambda_1\\vec{v}_1$, $A\\vec{v}_2 = \\lambda_2\\vec{v}_2$（$\\lambda_1 \\neq \\lambda_2$）のとき、
-            $\\lambda_1(\\vec{v}_1 \\cdot \\vec{v}_2) = (A\\vec{v}_1) \\cdot \\vec{v}_2 = \\vec{v}_1 \\cdot (A\\vec{v}_2) = \\lambda_2(\\vec{v}_1 \\cdot \\vec{v}_2)$。
-            $\\lambda_1 \\neq \\lambda_2$ より $\\vec{v}_1 \\cdot \\vec{v}_2 = 0$。
-          </div>
-        `
+<p><strong>例：</strong>$A = \\begin{pmatrix}3&1\\\\1&3\\end{pmatrix}$ を直交対角化せよ。</p>
+
+<p><strong>Step 1：固有値を求める</strong></p>
+$$\\lambda^2 - 6\\lambda + 8 = 0 \\Rightarrow \\lambda_1 = 4, \\; \\lambda_2 = 2$$
+
+<p><strong>Step 2：固有ベクトルを求める</strong></p>
+$$\\lambda_1 = 4: \\quad \\vec{v}_1 = \\begin{pmatrix}1\\\\1\\end{pmatrix}, \\qquad \\lambda_2 = 2: \\quad \\vec{v}_2 = \\begin{pmatrix}-1\\\\1\\end{pmatrix}$$
+
+<p>確認：$\\vec{v}_1 \\cdot \\vec{v}_2 = 1 \\times (-1) + 1 \\times 1 = 0$ ✓（直交している！）</p>
+
+<p><strong>Step 3：正規化</strong>（長さを $1$ にする）</p>
+$$\\hat{v}_1 = \\frac{1}{\\sqrt{2}}\\begin{pmatrix}1\\\\1\\end{pmatrix}, \\quad \\hat{v}_2 = \\frac{1}{\\sqrt{2}}\\begin{pmatrix}-1\\\\1\\end{pmatrix}$$
+
+<p><strong>Step 4：直交行列 $Q$ を作る</strong></p>
+$$Q = \\frac{1}{\\sqrt{2}}\\begin{pmatrix}1&-1\\\\1&1\\end{pmatrix}, \\quad \\Lambda = \\begin{pmatrix}4&0\\\\0&2\\end{pmatrix}$$
+
+<p>これで $A = Q\\Lambda Q^T$ が成り立ちます ✓</p>
+`
       },
       {
         type: 'lesson',
-        title: '直交対角化の具体例',
+        title: 'ゲームでの応用',
         content: `
-          <p><strong>例：</strong>$A = \\begin{pmatrix}3&1\\\\1&3\\end{pmatrix}$ を直交対角化せよ。</p>
-          <p><strong>Step 1：固有値</strong> $\\lambda^2 - 6\\lambda + 8 = 0$ → $\\lambda_1 = 4$, $\\lambda_2 = 2$</p>
-          <p><strong>Step 2：固有ベクトル</strong></p>
-          <div class="formula-block">
-            $$\\lambda_1 = 4: \\quad \\vec{v}_1 = \\begin{pmatrix}1\\\\1\\end{pmatrix}, \\qquad \\lambda_2 = 2: \\quad \\vec{v}_2 = \\begin{pmatrix}-1\\\\1\\end{pmatrix}$$
-          </div>
-          <p>確かに $\\vec{v}_1 \\cdot \\vec{v}_2 = -1 + 1 = 0$（直交！）</p>
-          <p><strong>Step 3：正規化</strong>（長さ1にする）</p>
-          <div class="formula-block">
-            $$\\hat{v}_1 = \\frac{1}{\\sqrt{2}}\\begin{pmatrix}1\\\\1\\end{pmatrix}, \\quad \\hat{v}_2 = \\frac{1}{\\sqrt{2}}\\begin{pmatrix}-1\\\\1\\end{pmatrix}$$
-          </div>
-          <p><strong>Step 4：</strong>$Q = \\frac{1}{\\sqrt{2}}\\begin{pmatrix}1&-1\\\\1&1\\end{pmatrix}$, $\\Lambda = \\begin{pmatrix}4&0\\\\0&2\\end{pmatrix}$, $A = Q\\Lambda Q^\\top$ ✓</p>
-        `
-      },
-      {
-        type: 'lesson',
-        title: 'ゲーム開発での応用',
-        content: `
-          <p>対称行列と直交対角化はゲーム開発で頻繁に登場します：</p>
-          <ul>
-            <li><strong>慣性テンソル：</strong>剛体の回転を記述する慣性テンソルは対称行列。固有ベクトルが<strong>主軸</strong>、固有値が<strong>主慣性モーメント</strong></li>
-            <li><strong>共分散行列：</strong>点群の分布を表す共分散行列は対称行列。固有ベクトルが主成分方向（PCA）</li>
-            <li><strong>OBB（Oriented Bounding Box）：</strong>点群の共分散行列を対角化して、最もフィットする直方体を計算</li>
-            <li><strong>応力テンソル：</strong>物理シミュレーションの応力も対称テンソル</li>
-          </ul>
-          <div class="note">
-            対称行列の直交対角化は<strong>主成分分析（PCA）</strong>の数学的基盤です。大量のデータから重要な方向（分散が最大の方向）を抽出できます。
-          </div>
-        `
+<p>対称行列と直交対角化は、ゲーム開発で驚くほど多く登場します：</p>
+
+<div class="note">
+<p><strong>慣性テンソル：</strong><br>
+剛体（形が変わらないオブジェクト）の「回りやすさ」を表すのが慣性テンソルという対称行列です。これを直交対角化すると<strong>主軸</strong>（最も回りやすい・回りにくい方向）が分かります。</p>
+</div>
+
+<div class="note">
+<p><strong>OBB（Oriented Bounding Box）：</strong><br>
+3Dモデルの頂点群（点の集まり）の「広がりの傾向」を表す共分散行列は対称行列です。これを直交対角化すると、モデルに最もフィットする向きの直方体（当たり判定）が計算できます。</p>
+</div>
+
+<div class="note">
+<p><strong>主成分分析（PCA）：</strong><br>
+ゲームのAIや機械学習で、データの「重要な方向」を抽出するPCAも対称行列の直交対角化を使います。</p>
+</div>
+
+<p>「行列を転置しても変わらない」という一見シンプルな性質が、これだけ豊かな結果をもたらしています。</p>
+`
       },
       {
         type: 'visualization',
@@ -460,25 +481,25 @@ const days = {
             type: 'tf',
             question: '実対称行列の固有値はすべて実数である',
             answer: 0,
-            explanation: 'スペクトル定理により、実対称行列の固有値はすべて実数です。'
+            explanation: 'スペクトル定理により、実対称行列の固有値はすべて必ず実数です。複素数になりません。'
           },
           {
             type: 'mc',
-            question: '実対称行列 $A$ の直交対角化 $A = Q\\Lambda Q^\\top$ において、$Q^{-1}$ は？',
-            options: ['$Q$', '$Q^\\top$', '$-Q$', '$\\Lambda^{-1}$'],
+            question: '実対称行列 $A$ の直交対角化 $A = Q\\Lambda Q^T$ において、$Q^{-1}$ は？',
+            options: ['$Q$', '$Q^T$', '$-Q$', '$\\Lambda^{-1}$'],
             answer: 1,
-            explanation: '$Q$ は直交行列なので $Q^{-1} = Q^\\top$ です。'
+            explanation: '$Q$ は直交行列なので $Q^{-1} = Q^T$ です。転置するだけで逆行列が得られます。'
           },
           {
             type: 'tf',
             question: '実対称行列の異なる固有値の固有ベクトルは必ず直交する',
             answer: 0,
-            explanation: 'これは実対称行列の重要な性質です。一般の行列では一次独立ですが、直交とは限りません。'
+            explanation: 'これは実対称行列の重要な性質です！一般の行列では「一次独立」だけですが、対称行列では「直交」します。'
           },
           {
             type: 'mc',
-            question: 'ゲーム開発でOBB（Oriented Bounding Box）を計算するとき、何を対角化する？',
-            options: ['回転行列', '射影行列', '共分散行列', '逆行列'],
+            question: 'ゲームでOBBを計算するとき、何の行列を直交対角化する？',
+            options: ['回転行列', '射影行列', '点群の共分散行列', '逆行列'],
             answer: 2,
             explanation: '点群の共分散行列（対称行列）を直交対角化し、固有ベクトルをOBBの軸方向にします。'
           }
@@ -488,9 +509,9 @@ const days = {
         type: 'summary',
         points: [
           'スペクトル定理：実対称行列は実固有値を持ち、直交行列で対角化可能',
-          '直交対角化：$A = Q\\Lambda Q^\\top$（$Q^{-1} = Q^\\top$ なので計算が楽）',
-          '異なる固有値の固有ベクトルは<strong>直交</strong>（一般の行列では「一次独立」止まり）',
-          'ゲーム応用：慣性テンソル、共分散行列（PCA）、OBB計算'
+          '直交対角化：$A = Q\\Lambda Q^T$（$Q^{-1} = Q^T$ なので計算が楽！）',
+          '異なる固有値の固有ベクトルは直交（一般の行列では「一次独立」止まり）',
+          'ゲーム応用：慣性テンソルの主軸、OBBの計算、PCAによるデータ分析'
         ]
       }
     ]
@@ -503,68 +524,80 @@ const days = {
     sections: [
       {
         type: 'lesson',
-        title: '二次形式',
+        title: '二次形式 ─ べクトルを使った二次式',
         content: `
-          <p><strong>二次形式</strong>（quadratic form）とは、ベクトル $\\vec{x}$ に対する二次の斉次式です：</p>
-          <div class="formula-block">
-            $$q(\\vec{x}) = \\vec{x}^\\top A\\vec{x}$$
-          </div>
-          <p>$A$ を対称行列（$A = (A + A^\\top)/2$ に置き換え可能）と仮定すると、2変数の場合：</p>
-          <div class="formula-block">
-            $$q(x, y) = \\begin{pmatrix}x&y\\end{pmatrix}\\begin{pmatrix}a&b\\\\b&c\\end{pmatrix}\\begin{pmatrix}x\\\\y\\end{pmatrix} = ax^2 + 2bxy + cy^2$$
-          </div>
-          <p>直交対角化 $A = Q\\Lambda Q^\\top$ を使うと、$\\vec{y} = Q^\\top\\vec{x}$ と変数変換して：</p>
-          <div class="formula-block">
-            $$q = \\vec{x}^\\top Q\\Lambda Q^\\top \\vec{x} = \\vec{y}^\\top \\Lambda \\vec{y} = \\lambda_1 y_1^2 + \\lambda_2 y_2^2$$
-          </div>
-          <p>交差項が消えて、固有値だけで形状が決まります。</p>
-        `
+<p>中学で「$ax^2 + bxy + cy^2$」という形の式を見たことがあるかもしれません。これは「2変数の二次式」ですが、行列を使うとすっきり書けます。</p>
+
+<div class="note">
+<p><strong>二次形式</strong>（quadratic form）：対称行列 $A$ とベクトル $\\vec{x}$ を使って：</p>
+$$q(\\vec{x}) = \\vec{x}^T A\\vec{x}$$
+<p>2変数の場合、$\\vec{x} = \\begin{pmatrix}x\\\\y\\end{pmatrix}$, $A = \\begin{pmatrix}a&b\\\\b&c\\end{pmatrix}$ として：</p>
+$$q(x, y) = \\begin{pmatrix}x&y\\end{pmatrix}\\begin{pmatrix}a&b\\\\b&c\\end{pmatrix}\\begin{pmatrix}x\\\\y\\end{pmatrix} = ax^2 + 2bxy + cy^2$$
+</div>
+
+<p><strong>直交対角化で簡単になる：</strong><br>
+$A = Q\\Lambda Q^T$ を代入して $\\vec{y} = Q^T\\vec{x}$ と変数変換すると：</p>
+$$q = \\vec{y}^T\\Lambda\\vec{y} = \\lambda_1 y_1^2 + \\lambda_2 y_2^2$$
+
+<p>$xy$ の「交差項」が消えます！固有値（$\\lambda_1$, $\\lambda_2$）だけで二次形式の性質が決まります。</p>
+`
       },
       {
         type: 'lesson',
-        title: '正定値・負定値・不定値',
+        title: '正定値・不定値 ─ 形の分類',
         content: `
-          <p>対称行列 $A$（二次形式 $q(\\vec{x}) = \\vec{x}^\\top A\\vec{x}$）を固有値で分類します：</p>
-          <div class="important">
-            <strong>分類：</strong><br>
-            ・<strong>正定値</strong>：すべての固有値 $> 0$ → $q(\\vec{x}) > 0$（$\\vec{x} \\neq \\vec{0}$）→ 楕円体<br>
-            ・<strong>負定値</strong>：すべての固有値 $< 0$ → $q(\\vec{x}) < 0$ → 逆向きの楕円体<br>
-            ・<strong>半正定値</strong>：すべての固有値 $\\geq 0$<br>
-            ・<strong>不定値</strong>：正と負の固有値が混在 → 鞍点（双曲面）
-          </div>
-          <p><strong>二次曲線の分類：</strong>$ax^2 + 2bxy + cy^2 = 1$ の形状は行列 $\\begin{pmatrix}a&b\\\\b&c\\end{pmatrix}$ の固有値で決まります：</p>
-          <ul>
-            <li>$\\lambda_1, \\lambda_2 > 0$：楕円（$\\lambda_1 = \\lambda_2$ なら円）</li>
-            <li>$\\lambda_1 > 0, \\lambda_2 < 0$（またはその逆）：双曲線</li>
-          </ul>
-        `
+<p>二次形式 $q(\\vec{x}) = \\lambda_1 y_1^2 + \\lambda_2 y_2^2$ の形状は固有値の符号で決まります：</p>
+
+<div class="important">
+<p><strong>分類（固有値の符号で決まる）：</strong></p>
+<ul>
+  <li><strong>正定値</strong>：全固有値 $> 0$ → $q > 0$（原点以外で常に正）→ 楕円の形</li>
+  <li><strong>負定値</strong>：全固有値 $< 0$ → $q < 0$ → 逆向きの楕円</li>
+  <li><strong>不定値</strong>：正と負の固有値が混在 → 双曲線の形（鞍点）</li>
+</ul>
+</div>
+
+<p><strong>具体例：</strong><br>
+$q(x, y) = x^2 + y^2 = 1$ は円。固有値はどちらも $1$（正定値）。</p>
+<p>$q(x, y) = \\frac{x^2}{4} + y^2 = 1$ は楕円。固有値は $1/4$ と $1$（正定値）。</p>
+<p>$q(x, y) = x^2 - y^2 = 1$ は双曲線。固有値は $1$ と $-1$（不定値）。</p>
+
+<div class="note">
+<p><strong>正定値行列はゲームで重要：</strong><br>
+物理シミュレーションの質量行列、剛体の慣性テンソル、機械学習のカーネル行列など、多くの重要な行列は正定値対称行列です。「エネルギーは非負」という物理的制約が数学的に「正定値」として表れます。</p>
+</div>
+`
       },
       {
         type: 'lesson',
         title: 'オイラーの回転定理',
         content: `
-          <p>SEGAの教材でも触れられる重要な定理です：</p>
-          <div class="important">
-            <strong>オイラーの回転定理：</strong>3次元空間における任意の回転は、ある軸まわりの1回の回転で表現できる。
-          </div>
-          <p>固有値の観点からの証明：</p>
-          <ol>
-            <li>3D回転行列 $R$ は直交行列で $\\det(R) = 1$</li>
-            <li>$R$ は $3 \\times 3$ 実行列なので、特性方程式は3次（奇数次）→ 少なくとも1つの実固有値を持つ</li>
-            <li>回転行列の固有値の絶対値は1（$|\\lambda| = 1$）なので、実固有値は $\\pm 1$</li>
-            <li>$\\det(R) = \\lambda_1\\lambda_2\\lambda_3 = 1$ で、複素固有値は共役ペア → 実固有値は $+1$</li>
-            <li>固有値 $1$ の固有ベクトルが<strong>回転軸</strong></li>
-          </ol>
-          <div class="note">
-            <strong>ゲーム物理への応用：</strong>剛体の姿勢変化は常に「ある軸まわりの回転」として記述できます。
-            この事実が回転ベクトル（Day 28）やクォータニオン（Day 29-30）の基盤となります。
-          </div>
-        `
+<p>3Dゲームで「キャラクターが向きを変える」とき、実は必ず「ある軸まわりの回転」として表現できます。これを<strong>オイラーの回転定理</strong>といいます。</p>
+
+<div class="important">
+<p><strong>オイラーの回転定理：</strong><br>
+3次元空間における任意の回転は、ある1つの軸まわりの1回の回転で表現できる。</p>
+</div>
+
+<p><strong>固有値による証明の概要：</strong></p>
+<ol>
+  <li>3D回転行列 $R$ は $3 \\times 3$ 直交行列で $\\det(R) = 1$</li>
+  <li>$3$ 次の特性方程式は必ず少なくとも1つの実数の解（実固有値）を持つ</li>
+  <li>直交行列の固有値の絶対値は $1$（$|\\lambda| = 1$）なので、実固有値は $\\pm 1$</li>
+  <li>$\\det(R) = \\lambda_1\\lambda_2\\lambda_3 = 1$ という条件から、実固有値は $+1$ が少なくとも1つある</li>
+  <li>固有値 $1$ の固有ベクトルが<strong>回転軸</strong>です！（回転しても方向が変わらない）</li>
+</ol>
+
+<div class="note">
+<p><strong>ゲームへの応用：</strong><br>
+どんな複雑な姿勢変化も「この軸まわりにこの角度だけ回転した」と表現できます。これが Day 28 で学ぶ回転ベクトルや、Day 29〜30 のクォータニオンの基礎になります。</p>
+</div>
+`
       },
       {
         type: 'visualization',
         vizType: 'matrix-transform',
-        instructions: '対称行列を設定して、二次形式の等高線（楕円 or 双曲線）が固有ベクトル方向に軸を持つことを確認しましょう。',
+        instructions: '対称行列を設定して、変換の形状を確認しましょう。',
         config: { width: 600, height: 400, initialMatrix: [[2, 1], [1, 2]] }
       },
       {
@@ -572,41 +605,41 @@ const days = {
         questions: [
           {
             type: 'mc',
-            question: '固有値が $3, 5$ の対称行列が定める二次形式は？',
+            question: '固有値が $3, 5$ の対称行列が定める二次形式の種類は？',
             options: ['正定値', '負定値', '不定値', '半正定値'],
             answer: 0,
-            explanation: 'すべての固有値が正なので正定値です。二次曲線は楕円になります。'
+            explanation: 'すべての固有値が正なので正定値です。$q(\\vec{x}) > 0$（$\\vec{x} \\neq \\vec{0}$）で楕円の形になります。'
           },
           {
             type: 'mc',
-            question: '固有値が $2, -1$ の対称行列が定める二次曲線 $\\vec{x}^\\top A\\vec{x} = 1$ の形状は？',
+            question: '固有値が $2, -1$ の対称行列が定める二次曲線 $\\vec{x}^T A\\vec{x} = 1$ の形状は？',
             options: ['楕円', '双曲線', '放物線', '円'],
             answer: 1,
-            explanation: '正と負の固有値が混在しているので双曲線です。'
+            explanation: '正と負の固有値が混在（不定値）なので双曲線になります。'
           },
           {
             type: 'tf',
             question: 'オイラーの回転定理：3D空間の任意の回転は1つの軸まわりの回転で表現できる',
             answer: 0,
-            explanation: '回転行列は必ず固有値 $1$ を持ち、その固有ベクトルが回転軸です。'
+            explanation: 'これはオイラーの回転定理の内容で、正しいです。回転行列は必ず固有値 $1$ を持ち、その固有ベクトルが回転軸です。'
           },
           {
             type: 'numeric',
-            question: '回転行列の固有値が $1, e^{i\\pi/3}, e^{-i\\pi/3}$ のとき、回転角は何度？',
+            question: '回転行列の複素固有値が $e^{i\\pi/3}$ のとき、回転角は何度？',
             answer: 60,
             tolerance: 0.1,
-            hint: '$e^{i\\pi/3}$ の偏角は $\\pi/3 = 60°$',
-            explanation: '複素固有値 $e^{\\pm i\\theta}$ の $\\theta$ が回転角。$\\pi/3 = 60°$。'
+            hint: '$e^{i\\theta}$ の $\\theta$ が回転角。$\\pi/3$ ラジアンは何度？',
+            explanation: '$\\pi/3 = 60°$。複素固有値 $e^{\\pm i\\theta}$ の $\\theta$ が回転角です。'
           }
         ]
       },
       {
         type: 'summary',
         points: [
-          '二次形式：$q(\\vec{x}) = \\vec{x}^\\top A\\vec{x}$。直交対角化で交差項を消去できる',
+          '二次形式：$q(\\vec{x}) = \\vec{x}^T A\\vec{x}$。直交対角化で交差項を消去できる',
           '正定値（全固有値 $> 0$）→ 楕円、不定値（正負混在）→ 双曲線',
           'オイラーの回転定理：任意の3D回転には回転軸が存在する（固有値 $1$ の固有ベクトル）',
-          'ゲーム物理：剛体の姿勢変化は1軸回転で記述 → クォータニオンの基盤'
+          'ゲーム物理：剛体の回転は必ず1本の回転軸で記述できる → クォータニオンの基盤'
         ]
       }
     ]
@@ -619,87 +652,82 @@ const days = {
     sections: [
       {
         type: 'lesson',
-        title: 'アフィン変換とは',
+        title: '平行移動 ─ 線形変換で表せない変換',
         content: `
-          <p><strong>アフィン変換</strong>は線形変換 + 平行移動の組み合わせです：</p>
-          <div class="formula-block">
-            $$\\vec{y} = A\\vec{x} + \\vec{t}$$
-          </div>
-          <p>線形変換（回転、拡大縮小、せん断）は原点を動かしませんが、ゲームではキャラクターを<strong>移動</strong>させたい場面が頻繁にあります。平行移動は線形変換ではないのが問題です。</p>
-          <div class="note">
-            <strong>なぜ平行移動は線形変換でない？</strong>
-            線形変換 $f$ は $f(\\vec{0}) = \\vec{0}$ を満たしますが、平行移動は $f(\\vec{0}) = \\vec{t} \\neq \\vec{0}$ です。
-            また $f(a\\vec{x}) = af(\\vec{x})$ も成り立ちません。
-          </div>
-        `
+<p>ゲームで一番よく使う変換は何でしょう？おそらく「キャラクターを移動させる」ことですね。でも実は、平行移動は今まで学んだ線形変換では表現できないんです！</p>
+
+<div class="note">
+<p><strong>なぜ平行移動は線形変換でないか：</strong><br>
+線形変換 $f$ は必ず $f(\\vec{0}) = \\vec{0}$（原点は原点に移る）を満たします。<br>
+しかし平行移動 $f(\\vec{x}) = \\vec{x} + \\vec{t}$ は $f(\\vec{0}) = \\vec{t} \\neq \\vec{0}$。<br>
+原点が動いてしまうので線形変換ではありません。</p>
+</div>
+
+<p><strong>アフィン変換</strong>（affine transformation）とは「線形変換 + 平行移動」の組み合わせです：</p>
+$$\\vec{y} = A\\vec{x} + \\vec{t}$$
+
+<p>回転・拡大縮小・せん断（線形変換）に加えて、平行移動もできます。これでほとんどのゲームの変換が表現できます。</p>
+
+<p><strong>でも問題が：</strong>$A\\vec{x} + \\vec{t}$ という形では「行列の積」だけで書けません。変換を合成するたびに別々の計算が必要です。これは不便です…</p>
+`
       },
       {
         type: 'lesson',
-        title: 'ホモジニアス座標（同次座標）',
+        title: 'ホモジニアス座標 ─ 次元を1つ増やす工夫',
         content: `
-          <p>平行移動も行列の積で表現するための工夫が<strong>ホモジニアス座標</strong>です。次元を1つ上げて $w$ 成分を追加します：</p>
-          <div class="formula-block">
-            $$\\text{2D:}\\; (x, y) \\to (x, y, 1) \\qquad \\text{3D:}\\; (x, y, z) \\to (x, y, z, 1)$$
-          </div>
-          <p>すると、アフィン変換 $\\vec{y} = A\\vec{x} + \\vec{t}$ を1つの行列積で書けます：</p>
-          <div class="formula-block">
-            $$\\begin{pmatrix}y_1\\\\y_2\\\\y_3\\\\1\\end{pmatrix} = \\begin{pmatrix}&A&&\\vec{t}\\\\0&0&0&1\\end{pmatrix}\\begin{pmatrix}x_1\\\\x_2\\\\x_3\\\\1\\end{pmatrix}$$
-          </div>
-          <div class="important">
-            <strong>4×4変換行列の構造：</strong>
-            $$M = \\begin{pmatrix}R_{3\\times3}&\\vec{t}\\\\\\vec{0}^\\top&1\\end{pmatrix}$$
-            左上3×3が回転・スケール、右端の列が平行移動、最下行は $(0, 0, 0, 1)$。
-          </div>
-        `
+<p>この問題を解決する天才的なアイデアが<strong>ホモジニアス座標</strong>（同次座標）です。次元を1つ増やして、余分な成分 $w = 1$ を追加します。</p>
+
+<p>2Dの場合：$(x, y) \\to (x, y, 1)$</p>
+<p>3Dの場合：$(x, y, z) \\to (x, y, z, 1)$</p>
+
+<p>すると平行移動が行列の積で書けます！</p>
+
+<div class="formula-block">
+$$\\begin{pmatrix}y_1\\\\y_2\\\\1\\end{pmatrix} = \\begin{pmatrix}a_{11}&a_{12}&t_1\\\\a_{21}&a_{22}&t_2\\\\0&0&1\\end{pmatrix}\\begin{pmatrix}x_1\\\\x_2\\\\1\\end{pmatrix}$$
+</div>
+
+<p>右辺を計算すると $y_1 = a_{11}x_1 + a_{12}x_2 + t_1$ となって、ちゃんとアフィン変換 $A\\vec{x} + \\vec{t}$ になっています！</p>
+
+<div class="important">
+<p><strong>3Dゲームの4×4行列の構造：</strong></p>
+$$M = \\begin{pmatrix} & \\text{回転・スケール} & & \\vec{t}\\\\ & 3\\times3 & & \\\\ 0 & 0 & 0 & 1 \\end{pmatrix}$$
+<p>左上 $3\\times3$ が線形変換部分（回転・拡大縮小）、右の列が平行移動、最下行は $(0,0,0,1)$。</p>
+</div>
+`
       },
       {
         type: 'lesson',
-        title: '変換の合成：TRS順序',
+        title: 'TRS変換とMVPパイプライン',
         content: `
-          <p>ゲームオブジェクトの変換は通常、3つの要素の合成です：</p>
-          <ol>
-            <li><strong>S</strong>（Scale）：拡大縮小</li>
-            <li><strong>R</strong>（Rotation）：回転</li>
-            <li><strong>T</strong>（Translation）：平行移動</li>
-          </ol>
-          <p>ベクトルに適用する順は S → R → T ですが、行列の積は<strong>右から左</strong>に読むので：</p>
-          <div class="formula-block">
-            $$M = T \\cdot R \\cdot S$$
-          </div>
-          <p>具体的に、2Dの例で確認しましょう。2倍に拡大 → 45°回転 → $(3, 2)$ 移動：</p>
-          <div class="formula-block">
-            $$M = \\begin{pmatrix}1&0&3\\\\0&1&2\\\\0&0&1\\end{pmatrix}\\begin{pmatrix}\\cos45°&-\\sin45°&0\\\\\\sin45°&\\cos45°&0\\\\0&0&1\\end{pmatrix}\\begin{pmatrix}2&0&0\\\\0&2&0\\\\0&0&1\\end{pmatrix}$$
-          </div>
-          <div class="note">
-            <strong>順序が大事！</strong>行列の積は一般に非可換です。先にTしてからRすると結果が全く異なります。
-            ゲームエンジン（Unity, Unreal）ではTRS順序が標準です。
-          </div>
-        `
-      },
-      {
-        type: 'lesson',
-        title: 'MVP行列：ゲームの描画パイプライン',
-        content: `
-          <p>3Dゲームでオブジェクトを画面に表示するために、頂点は3つの変換を経ます：</p>
-          <div class="formula-block">
-            $$\\vec{v}_{\\text{clip}} = P \\cdot V \\cdot M \\cdot \\vec{v}_{\\text{local}}$$
-          </div>
-          <ul>
-            <li><strong>M（Model行列）：</strong>ローカル座標 → ワールド座標（オブジェクトの位置・回転・スケール）</li>
-            <li><strong>V（View行列）：</strong>ワールド座標 → カメラ座標（カメラの逆変換）</li>
-            <li><strong>P（Projection行列）：</strong>カメラ座標 → クリップ座標（透視投影 or 平行投影）</li>
-          </ul>
-          <div class="important">
-            <strong>透視投影行列：</strong>遠くのものが小さく見える効果。$w$ 成分を $z$ に比例させ、$w$ で割ることで実現します。
-            これがホモジニアス座標を使う真の理由の一つです——射影変換（非線形）も行列で表現できます。
-          </div>
-          <p>GPU（頂点シェーダー）はこのMVP行列による変換を毎フレーム何百万頂点に対して実行します。行列の数学がリアルタイムグラフィックスの根幹を支えています。</p>
-        `
+<p><strong>TRS変換：</strong><br>
+ゲームオブジェクトの変換は3つの要素の合成です：</p>
+<ol>
+  <li><strong>S（Scale）：</strong>拡大縮小 → 行列 $S$</li>
+  <li><strong>R（Rotation）：</strong>回転 → 行列 $R$</li>
+  <li><strong>T（Translation）：</strong>平行移動 → 行列 $T$</li>
+</ol>
+
+<p>ベクトルに「まず拡大、次に回転、最後に移動」の順で適用します。行列は右から左に読むので：</p>
+$$M = T \\cdot R \\cdot S$$
+
+<p><strong>順序が大事：</strong>「先に移動してから回転」すると全く違う結果になります！（行列の積は非可換でしたね）</p>
+
+<div class="important">
+<p><strong>MVPパイプライン（3Dレンダリングの核心）：</strong></p>
+$$\\vec{v}_{\\text{画面}} = P \\cdot V \\cdot M \\cdot \\vec{v}_{\\text{ローカル}}$$
+<ul>
+  <li><strong>M（Model行列）：</strong>オブジェクト自身の位置・向き・大きさ</li>
+  <li><strong>V（View行列）：</strong>カメラの位置・向き（カメラの逆変換）</li>
+  <li><strong>P（Projection行列）：</strong>透視投影（遠くのものが小さく見える効果）</li>
+</ul>
+<p>GPUはこの $4\\times4$ 行列の掛け算を毎フレーム何百万頂点に対して行います。</p>
+</div>
+`
       },
       {
         type: 'visualization',
         vizType: 'matrix-transform',
-        instructions: '行列の成分を変えて、拡大・回転・せん断などの線形変換を視覚的に確認しましょう。ホモジニアス座標による平行移動は2Dキャンバスでは直接表示できませんが、変換の効果を体感してください。',
+        instructions: '行列の成分を変えて、拡大・回転・せん断などの線形変換を視覚的に確認しましょう。',
         config: { width: 600, height: 400, initialMatrix: [[1, 0], [0, 1]] }
       },
       {
@@ -710,38 +738,38 @@ const days = {
             question: 'ホモジニアス座標で平行移動を表すために追加される成分は？',
             options: ['スケール成分', '$w$ 成分（= 1）', '虚数成分', '時間成分'],
             answer: 1,
-            explanation: '3D点 $(x, y, z)$ を $(x, y, z, 1)$ にして4×4行列で変換します。$w = 1$ で平行移動が行列積で表せます。'
+            explanation: '3D点 $(x, y, z)$ を $(x, y, z, 1)$ と表し、$4\\times4$ 行列で変換します。$w = 1$ があることで平行移動が行列積で表せます。'
           },
           {
             type: 'mc',
             question: 'TRS変換の行列の積の正しい順序は？（右からベクトルに適用）',
             options: ['$S \\cdot R \\cdot T$', '$T \\cdot R \\cdot S$', '$R \\cdot T \\cdot S$', '$T \\cdot S \\cdot R$'],
             answer: 1,
-            explanation: 'ベクトルに先に S、次に R、最後に T を適用するので、行列積は $T \\cdot R \\cdot S$（右から左に読む）。'
+            explanation: 'ベクトルに先に S、次に R、最後に T を適用するので、行列積は $T \\cdot R \\cdot S$（行列は右から左に読む）。'
           },
           {
             type: 'mc',
-            question: 'MVPパイプラインの V 行列（ビュー行列）の役割は？',
+            question: 'MVPパイプラインのV行列（ビュー行列）の役割は？',
             options: ['頂点の色を決める', 'ワールド座標をカメラ座標に変換する', 'テクスチャを貼り付ける', 'ライティング計算をする'],
             answer: 1,
-            explanation: 'V行列はカメラの逆変換をかけて、ワールド空間の点をカメラ基準の座標系に変換します。'
+            explanation: 'V行列はカメラの逆変換をかけて、ワールド空間の点をカメラから見た座標系に変換します。'
           },
           {
             type: 'tf',
             question: '平行移動は線形変換である',
             answer: 1,
-            explanation: '平行移動は $f(\\vec{0}) = \\vec{t} \\neq \\vec{0}$ なので線形変換ではありません。ホモジニアス座標を使って行列に埋め込みます。'
+            explanation: '平行移動は $f(\\vec{0}) = \\vec{t} \\neq \\vec{0}$ なので線形変換ではありません。ホモジニアス座標を使うことで行列の積として表現できます。'
           }
         ]
       },
       {
         type: 'summary',
         points: [
-          'アフィン変換 $= $ 線形変換 $+$ 平行移動。平行移動は線形変換ではない',
-          'ホモジニアス座標：次元を1つ上げて $(x, y, z, 1)$ とすることで平行移動も行列積で表現',
-          '4×4行列の構造：左上3×3が回転・スケール、右列が平行移動',
-          'TRS順序：$M = T \\cdot R \\cdot S$（行列は右から適用）',
-          'MVP行列：Model → View → Projection で3D頂点を画面座標へ変換'
+          'アフィン変換 = 線形変換 + 平行移動。平行移動は線形変換ではない（原点が動く）',
+          'ホモジニアス座標：次元を1つ増やして $(x,y,z,1)$ とし、平行移動も行列積で表現',
+          '4×4行列の構造：左上3×3が回転・スケール、右の列が平行移動',
+          'TRS順序：$M = T \\cdot R \\cdot S$（行列は右から適用。順序を間違えると破滅！）',
+          'MVPパイプライン：$P \\cdot V \\cdot M$ で3D頂点を画面座標へ変換'
         ]
       }
     ]
